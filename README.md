@@ -1,59 +1,32 @@
-# ESP32 Smart Door Lock System
+# Simulasi kunci pintu dengan ESP32
 
-ESP32 Smart Door Lock System is a password-based door lock project using ESP32, 4x4 keypad, LCD I2C, and servo motor. This project allows users to lock and unlock a door by entering a password through the keypad.
+Pengguna memasukkan kata sandi melalui papan tombol 4×4. ESP32 memeriksa masukan, lalu menggerakkan motor servo untuk menyimulasikan kunci pintu. Statusnya terlihat pada LCD 16×2 I2C. Proyek ini dapat disimulasikan di Wokwi.
 
-## Features
+## Cara mencoba
 
-- Password-based door lock system
-- 4x4 keypad input
-- LCD I2C display for system status
-- Servo motor as the door lock actuator
-- Password reset input using `#`
-- Lock and unlock confirmation using `*`
-- Simulation support using Wokwi
+1. Masukkan kata sandi awal simulasi `1234`. Setiap karakter ditampilkan sebagai `*` di LCD.
+2. Jika salah mengetik, tekan `#` untuk menghapus masukan.
+3. Tekan `*` untuk mengonfirmasi. Jika cocok, LCD menampilkan `Password Correct` dan status `LOCKED` atau `UNLOCKED`.
+4. Jika muncul `Wrong Password`, masukkan kembali kata sandi.
 
-## Components
+## Sambungan komponen
 
-| Component | Description |
-|---|---|
-| ESP32 DevKit | Main microcontroller |
-| 4x4 Membrane Keypad | Password input |
-| LCD 16x2 I2C | Displays lock status and messages |
-| Servo Motor | Simulates door lock movement |
-| Jumper Wires | Circuit connection |
+Gunakan kabel penghubung untuk memasang servo, LCD, dan papan tombol membran pada ESP32 DevKit.
 
-## Libraries Used
-
-- ESP32Servo
-- LiquidCrystal I2C
-- Keypad
-- Password
-
-## Pin Configuration
-
-| Device | ESP32 Pin |
+| Perangkat | Pin ESP32 |
 |---|---|
 | Servo PWM | GPIO 15 |
 | LCD SDA | GPIO 21 |
 | LCD SCL | GPIO 22 |
-| Keypad R1 | GPIO 23 |
-| Keypad R2 | GPIO 19 |
-| Keypad R3 | GPIO 18 |
-| Keypad R4 | GPIO 5 |
-| Keypad C1 | GPIO 17 |
-| Keypad C2 | GPIO 16 |
-| Keypad C3 | GPIO 4 |
-| Keypad C4 | GPIO 2 |
+| Papan tombol R1 | GPIO 23 |
+| Papan tombol R2 | GPIO 19 |
+| Papan tombol R3 | GPIO 18 |
+| Papan tombol R4 | GPIO 5 |
+| Papan tombol C1 | GPIO 17 |
+| Papan tombol C2 | GPIO 16 |
+| Papan tombol C3 | GPIO 4 |
+| Papan tombol C4 | GPIO 2 |
 
-## How It Works
+## Pustaka
 
-This project works by using a keypad as the password input device. The user enters the password through the keypad, and the input will be shown as `*` on the LCD to keep it hidden.
-
-After entering the password, the user presses `*` to confirm. If the password is correct, the ESP32 will control the servo motor to lock or unlock the door. The LCD will display a message such as `Password Correct`, `LOCKED`, or `UNLOCKED`.
-
-If the password is incorrect, the LCD will display `Wrong Password` and the system will ask the user to try again. The `#` button is used to reset the password input.
-
-## Default Password
-
-```text
-1234
+Program menggunakan `ESP32Servo`, `LiquidCrystal I2C`, `Keypad`, dan `Password`.
